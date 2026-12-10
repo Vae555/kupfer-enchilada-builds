@@ -69,7 +69,7 @@ jobs:
           DEST="$GITHUB_WORKSPACE/prebuilts/aarch64"
           rm -f "$DEST"/linux-sdm845*.pkg.tar.*
           cp "$SRC"/linux-sdm845*.pkg.tar.* "$DEST"/
-          sudo apt-get update && sudo apt-get install -y pacman-package-manager
+          sudo apt-get update && sudo apt-get install -y pacman-package-manager libarchive-tools
           cd "$DEST" && repo-add vae555.db.tar.gz *.pkg.tar.*
           cp -L vae555.db vae555.db.tmp
           mv -f vae555.db.tmp vae555.db
