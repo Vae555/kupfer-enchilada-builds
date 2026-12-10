@@ -1,18 +1,18 @@
-From 00dc43c76ed33b88ecb94118c5a0dfc584563a4e Mon Sep 17 00:00:00 2001
+From a071056298a273fb13c5e392de17ec3bad8176a1 Mon Sep 17 00:00:00 2001
 From: Vae555 <132368644+Vae555@users.noreply.github.com>
-Date: Thu, 10 Dec 2026 09:44:49 +0000
-Subject: [PATCH] linux-sdm845: enable nftables socket, tproxy and redirect
- support
+Date: Thu, 10 Dec 2026 12:56:27 +0000
+Subject: [PATCH] Enabled Linux kernel configuration CONFIG_NFT_SOCKET,
+ CONFIG_NFT_TPROXY, CONFIG_NFT_REDIR and CONFIG_NF_CONNTRACK_ZONES
 
 ---
  linux/sdm845/PKGBUILD    | 5 ++++-
- linux/sdm845/user_config | 3 +++
+ linux/sdm845/user_config | 4 ++++
  repos.yml                | 4 ++++
- 3 files changed, 11 insertions(+), 1 deletion(-)
+ 3 files changed, 12 insertions(+), 1 deletion(-)
  create mode 100644 linux/sdm845/user_config
 
 diff --git a/linux/sdm845/PKGBUILD b/linux/sdm845/PKGBUILD
-index ef9d372..7e82a88 100644
+index ef9d372..20f8849 100644
 --- a/linux/sdm845/PKGBUILD
 +++ b/linux/sdm845/PKGBUILD
 @@ -3,7 +3,7 @@ _kernelname=sdm845
@@ -36,7 +36,7 @@ index ef9d372..7e82a88 100644
      ca2e668dd8355150401a6b6ef1c2b4e9e8534e585f126b9f982572e5ca6905c0
      55babb8d46609f4888a0c1ccc6f9685754643b69adfb14e659a5b0272ccbbf87
      9a123cf004fe6b0f5fa8b423ecf413c6b6b352e28a14e7a999d21fc26b9c0ea9
-+    4fb82d84899a6c78a613cbfb5414ac03ed2384552a9d9aa654013e8014f35ee8
++    e128dc6d934605f7e65229deb2b0fbf2a94c4879bc7928dc0b661c9fd6d3a092
      66644820faa950a5fc59181f5aefcbed6d7ed652b29aee69979a2be2a032025d
      ae2e95db94ef7176207c690224169594d49445e04249d2499e9d2fbc117a0b21
      c20dce380025de175fe9a551b247b3fb05ecf068eef63e773f82b36be9568270
@@ -50,13 +50,14 @@ index ef9d372..7e82a88 100644
      # don't run depmod on "make install". We'll do this ourselves in packaging
 diff --git a/linux/sdm845/user_config b/linux/sdm845/user_config
 new file mode 100644
-index 0000000..2d9f2ec
+index 0000000..37cb32a
 --- /dev/null
 +++ b/linux/sdm845/user_config
-@@ -0,0 +1,3 @@
-+CONFIG_NFT_SOCKET=m
-+CONFIG_NFT_TPROXY=m
-+CONFIG_NFT_REDIR=m
+@@ -0,0 +1,4 @@
++CONFIG_NFT_SOCKET=y
++CONFIG_NFT_TPROXY=y
++CONFIG_NFT_REDIR=y
++CONFIG_NF_CONNTRACK_ZONES=y
 \ No newline at end of file
 diff --git a/repos.yml b/repos.yml
 index e82b2ce..2f32720 100644
